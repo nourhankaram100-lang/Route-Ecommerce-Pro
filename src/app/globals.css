@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --main-bg: #ffffff;
+  --main-text: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --main-bg: #05070a; 
+  --main-text: #f8fafc;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+
+html, body {
+  background-color: var(--main-bg) !important;
+  color: var(--main-text);
+  transition: background-color 0.4s ease;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+.dark main, .dark section, .dark .container {
+  background-color: transparent !important;
+}
+
+.dark div[class*="rounded-"], 
+.dark div[class*="shadow-"] {
+  background-color: #111827 !important; 
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+
+.dark div[class*="rounded-"] h1, 
+.dark div[class*="rounded-"] h2, 
+.dark div[class*="rounded-"] h3, 
+.dark div[class*="rounded-"] p {
+  color: #ffffff !important;
+}
+
+
+nav, footer {
+  background: linear-gradient(to right, #0f172a, #1e3a8a, #0f172a) !important;
+}
+
+
+nav span.text-white { color: #ffffff !important; }
+nav span.text-blue-400 { color: #60a5fa !important; }
+
+
+@keyframes shine {
+  0% { left: -100%; }
+  100% { left: 125%; }
+}
+.animate-shine {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: skewX(-12deg);
+  left: -100%;
+}
+.group:hover .animate-shine {
+  animation: shine 0.7s ease-in-out;
 }
