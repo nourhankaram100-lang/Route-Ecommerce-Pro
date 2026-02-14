@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 :root {
   --main-bg: #ffffff;
   --main-text: #171717;
@@ -8,9 +7,8 @@
 
 .dark {
   --main-bg: #05070a; 
-  --main-text: #f8fafc;
+  --main-text: #60a5fa; 
 }
-
 
 html, body {
   background-color: var(--main-bg) !important;
@@ -19,33 +17,52 @@ html, body {
 }
 
 
+html:not(.dark) img {
+  background-color: transparent !important;
+}
+
 .dark main, .dark section, .dark .container {
   background-color: transparent !important;
 }
 
+
 .dark div[class*="rounded-"], 
-.dark div[class*="shadow-"] {
+.dark div[class*="shadow-"],
+.dark .bg-white,
+.dark aside { 
   background-color: #111827 !important; 
-  border: 1px solid rgba(255, 255, 255, 0.1); 
+  border: 1px solid rgba(96, 165, 250, 0.2) !important; 
 }
 
 
-.dark div[class*="rounded-"] h1, 
-.dark div[class*="rounded-"] h2, 
-.dark div[class*="rounded-"] h3, 
-.dark div[class*="rounded-"] p {
-  color: #ffffff !important;
+.dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6, 
+.dark p, .dark span, .dark div, .dark label, .dark b, .dark strong, .dark a {
+  color: #60a5fa !important;
 }
 
+
+.dark button {
+  background-color: #1e40af !important; 
+  color: #ffffff !important; 
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4) !important; 
+}
+
+.dark button:hover {
+  background-color: #2563eb !important; 
+}
+
+
+.dark img {
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3)); 
+}
 
 nav, footer {
   background: linear-gradient(to right, #0f172a, #1e3a8a, #0f172a) !important;
 }
 
-
 nav span.text-white { color: #ffffff !important; }
 nav span.text-blue-400 { color: #60a5fa !important; }
-
 
 @keyframes shine {
   0% { left: -100%; }
@@ -62,4 +79,62 @@ nav span.text-blue-400 { color: #60a5fa !important; }
 }
 .group:hover .animate-shine {
   animation: shine 0.7s ease-in-out;
+}
+
+
+@media (max-width: 768px) {
+
+  table, thead, tbody, th, td, tr {
+    display: block !important;
+    width: 100% !important;
+  }
+
+
+  thead tr {
+    position: absolute !important;
+    top: -9999px !important;
+    left: -9999px !important;
+  }
+
+ 
+  tr {
+    margin-bottom: 20px !important;
+    padding: 15px !important;
+    background: #111827 !important; 
+    border: 1px solid rgba(96, 165, 250, 0.2) !important;
+    border-radius: 20px !important;
+  }
+
+
+  td {
+    border: none !important;
+    position: relative !important;
+    padding-left: 0 !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  td img {
+    width: 120px !important;
+    height: auto !important;
+    margin: 10px auto !important;
+    border-radius: 15px !important;
+  }
+
+
+  td div {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 15px !important;
+    margin-top: 10px !important;
+  }
+
+  aside {
+    width: 100% !important;
+    margin-top: 30px !important;
+    position: static !important;
+  }
 }
