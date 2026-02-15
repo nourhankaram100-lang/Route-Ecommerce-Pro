@@ -1,8 +1,7 @@
-
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
 import { useCart } from "../_context/CartContext";
-import { Plus, Minus, ShoppingCart, XCircle, Loader2 } from "lucide-react";
+import { Plus, Minus, ShoppingCart, XCircle, Loader2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import Swal from "sweetalert2";
@@ -21,10 +20,16 @@ export default function CartPage() {
 
   const loadCart = useCallback(async () => {
     try {
-      const response = await getCartItems();
-      if (response && response.status === "success") {
-        setCartDetails(response.data);
-      }
+    
+      setTimeout(async () => {
+        const response = await getCartItems();
+        if (response && response.status === "success") {
+          setCartDetails(response.data);
+        } else if (response === null) {
+         
+          setCartDetails({ products: [] });
+        }
+      }, 300);
     } catch (error) {
       console.error("Cart loading error", error);
     }
@@ -47,6 +52,7 @@ export default function CartPage() {
     setUpdatingId(null);
   }
 
+
   async function handleRemove(id: string) {
     const response = await removeFromCart(id);
     if (response && response.status === "success") {
@@ -55,6 +61,9 @@ export default function CartPage() {
         setCartCount(response.numOfCartItems || 0);
       }
       toast.error("Item removed");
+      
+   
+      setTimeout(() => loadCart(), 1000);
     }
   }
 
@@ -64,7 +73,7 @@ export default function CartPage() {
       text: "Are you sure you want to remove all items?",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#2563eb",
+      confirmButtonColor: "#dc2626",
       cancelButtonColor: "#1e293b",
       confirmButtonText: "Yes, clear it!",
     });
@@ -81,10 +90,10 @@ export default function CartPage() {
 
   if (cartDetails === undefined) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center bg-[#fcfcfd] dark:bg-slate-950">
+      <div className="min-h-screen flex flex-col justify-center items-center bg-[#fcfcfd] dark:bg-slate-950 transition-colors">
         <div className="relative">
-          <div className="w-20 h-20 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
-          <ShoppingCart className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-slate-900 dark:text-white" size={24} />
+          <div className="w-20 h-20 border-4 border-slate-200 dark:border-slate-800 border-t-blue-600 rounded-full animate-spin"></div>
+          <ShoppingCart className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-slate-900 dark:text-blue-500" size={24} />
         </div>
         <h2 className="mt-6 text-2xl font-black italic text-slate-900 dark:text-white uppercase tracking-tighter animate-pulse">
           Updating <span className="text-blue-600">Your Bag...</span>
@@ -110,18 +119,16 @@ export default function CartPage() {
   return (
     <div className="min-h-screen bg-[#fcfcfd] dark:bg-[#05070a] py-16 px-4 md:px-10 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 mb-12 bg-white dark:bg-[#111827] p-8 rounded-[2.5rem] border border-slate-100 dark:border-white/10 shadow-sm">
           <h1 className="text-3xl md:text-4xl font-black italic text-slate-900 dark:text-white uppercase tracking-tighter">
             My <span className="text-blue-600">Bag</span>
           </h1>
-          <button onClick={handleClear} className="text-red-500 font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:opacity-80 transition-opacity">
-            <XCircle size={16} /> Clear Bag
+          <button onClick={handleClear} className="bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 px-6 py-3 rounded-full font-black text-[10px] uppercase tracking-widest flex items-center gap-2 hover:bg-red-600 hover:text-white transition-all border border-red-100 dark:border-red-500/20">
+            <Trash2 size={16} /> Clear Bag
           </button>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-10">
-          {/* Products List */}
           <div className="lg:col-span-2 space-y-6">
             {cartDetails.products.map((item: any) => (
               <div
@@ -145,14 +152,13 @@ export default function CartPage() {
                   </p>
                   <button
                     onClick={() => handleRemove(item.product?._id)}
-                    className="text-slate-400 hover:text-red-400 text-[10px] uppercase font-black mt-3 transition-colors"
+                    className="text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 text-[10px] uppercase font-black mt-3 transition-colors flex items-center gap-1 mx-auto sm:mx-0"
                   >
-                    Remove Item
+                    <XCircle size={14} /> Remove Item
                   </button>
                 </div>
 
-                {/* Quantity Controls */}
-                <div className="quantity-controls flex items-center gap-4 bg-slate-900 dark:bg-blue-600 text-white p-2 rounded-2xl">
+                <div className="quantity-controls flex items-center gap-4 bg-slate-900 dark:bg-blue-600 text-white p-2 rounded-2xl shadow-lg">
                   <button
                     disabled={updatingId === item.product?._id}
                     onClick={() => handleUpdate(item.product?._id, item.count - 1)}
@@ -183,7 +189,6 @@ export default function CartPage() {
             ))}
           </div>
 
-          {/* Sidebar Summary */}
           <div className="lg:col-span-1">
             <div className="order-summary bg-slate-900 dark:bg-[#111827] text-white p-10 rounded-[3rem] sticky top-24 shadow-2xl border border-white/5">
               <h2 className="text-xl font-black italic mb-6 border-b border-slate-800 dark:border-white/10 pb-4 uppercase tracking-widest text-blue-400">
@@ -211,16 +216,3 @@ export default function CartPage() {
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
